@@ -1,0 +1,211 @@
+﻿@model IEnumerable<ECommerceManagementSystem.Models.Product>
+
+@{
+    ViewData["Title"] = "Product Management";
+}
+
+
+
+
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-warning alert-dismissible fade show">
+        @TempData["Error"]
+
+        <button type="button"
+                class="btn-close"
+                data-bs-dismiss="alert">
+        </button>
+    </div>
+}
+
+
+
+
+<div class="product-page">
+
+
+
+    <!-- Page Header -->
+    <div class="product-header">
+        <div>
+            <span class="page-subtitle">INVENTORY MANAGEMENT</span>
+            <h2>Product Management</h2>
+            <p>Manage and monitor all your store products.</p>
+        </div>
+
+        <a asp-controller="Product"
+           asp-action="Create"
+           class="add-product-btn">
+            <span>＋</span> Add New Product
+        </a>
+    </div>
+
+    <!-- Product Table -->
+    <div class="product-table-card">
+
+        <div class="product-card-header">
+            <div>
+                <h5>All Products</h5>
+                <p>Complete list of available products</p>
+            </div>
+
+            <div class="total-product">
+                <span>Total Products</span>
+                <strong>@Model.Count()</strong>
+            </div>
+        </div>
+
+        <!-- Search -->
+        <div class="product-search">
+            <span>⌕</span>
+            <input type="text"
+                   id="productSearch"
+                   placeholder="Search by product name or category..." />
+        </div>
+
+        <div class="table-responsive">
+            <table class="table professional-table" id="productsTable">
+
+                <thead>
+                    <tr>
+                        <th>PRODUCT ID</th>
+                        <th>PRODUCT DETAILS</th>
+                        <th>PRICE</th>
+                        <th>STOCK STATUS</th>
+                        <th>CATEGORY</th>
+                        <th class="text-center">ACTIONS</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>
+                                <span class="product-id">
+                                    @item.ProductId
+                                </span>
+                            </td>
+
+                            <td>
+                                <div class="product-details">
+                                    <div class="product-avatar">📦</div>
+                                    <div>
+                                        <strong>@item.ProductName</strong>
+                                        <small>@item.Description</small>
+                                    </div>
+                                </div>
+                            </td>
+
+                            <td>
+                                <strong class="product-price">
+                                    ₹@item.Price.ToString("N2")
+                                </strong>
+                            </td>
+
+                            <td>
+                                @if (item.Stock > 5)
+                                {
+                                    <span class="stock-badge in-stock">
+                                        ● In Stock (@item.Stock)
+                                    </span>
+                                }
+                                else if (item.Stock > 0)
+                                {
+                                    <span class="stock-badge low-stock">
+                                        ● Low Stock (@item.Stock)
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="stock-badge out-stock">
+                                        ● Out of Stock
+                                    </span>
+                                }
+                            </td>
+
+                            <td>
+                                <span class="product-category">
+                                    @item.Category?.CategoryName
+                                </span>
+                            </td>
+
+                            <td>
+                                <div class="product-actions">
+
+                                    <a asp-controller="Product"
+                                       asp-action="Edit"
+                                       asp-route-id="@item.ProductId"
+                                       class="action-edit">
+                                        Edit
+                                    </a>
+
+                                    <a asp-controller="Product"
+                                       asp-action="Delete"
+                                       asp-route-id="@item.ProductId"
+                                       class="action-delete">
+                                        Delete
+                                    </a>
+
+
+
+                                    <form asp-controller="Cart"
+                                          asp-action="AddToCart"
+                                          method="post">
+
+                                        @Html.AntiForgeryToken()
+
+                                        <input type="hidden"
+                                               name="id"
+                                               value="@item.ProductId" />
+
+                                        <button type="submit" class="btn btn-success btn-sm">
+                                            <i class="bi bi-cart-plus"></i> Add to Cart
+                                        </button>
+                                    </form>
+
+
+
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+
+            </table>
+        </div>
+
+        <div id="noProductsFound" class="no-products" style="display:none;">
+            No matching products found.
+        </div>
+
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.getElementById("productSearch").addEventListener("input", function () {
+            const searchValue = this.value.toLowerCase();
+            const rows = document.querySelectorAll("#productsTable tbody tr");
+            let visibleCount = 0;
+
+            rows.forEach(function (row) {
+                const matched = row.innerText.toLowerCase().includes(searchValue);
+                row.style.display = matched ? "" : "none";
+
+                if (matched) {
+                    visibleCount++;
+                }
+            });
+
+            document.getElementById("noProductsFound").style.display =
+                visibleCount === 0 ? "block" : "none";
+        });
+
+
+
+
+    </script>
+}

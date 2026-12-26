@@ -1,0 +1,144 @@
+﻿@model ECommerceManagementSystem.Models.Product
+
+@{
+    ViewData["Title"] = "Edit Product";
+}
+
+<div class="container mt-4">
+
+    <div class="card shadow-sm border-0">
+
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">Edit Product</h4>
+            <small>Update your product information</small>
+        </div>
+
+        <div class="card-body p-4">
+
+            <form asp-controller="Product"
+                  asp-action="Edit"
+                  method="post">
+
+                @Html.AntiForgeryToken()
+
+
+
+
+                <input type="hidden" asp-for="ProductId" />
+
+
+
+
+                <div class="row mb-4">
+
+                    <div class="col-md-6">
+                        <label class="form-label">Product ID</label>
+                        <input value="@Model.ProductId"
+                               class="form-control"
+                               readonly />
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Current Stock Status</label>
+
+                        @if (Model.Stock > 5)
+                        {
+                            <span class="stock-badge in-stock d-block p-2">
+                                ● In Stock (@Model.Stock)
+                            </span>
+                        }
+                        else if (Model.Stock > 0)
+                        {
+                            <span class="stock-badge low-stock d-block p-2">
+                                ● Low Stock (@Model.Stock)
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="stock-badge out-stock d-block p-2">
+                                ● Out of Stock
+                            </span>
+                        }
+                    </div>
+
+                </div>
+
+
+
+
+                <div asp-validation-summary="All"
+                     class="text-danger mb-3"></div>
+
+                <div class="mb-3">
+                    <label asp-for="ProductName" class="form-label">
+                        Product Name
+                    </label>
+                    <input asp-for="ProductName" class="form-control" />
+                    <span asp-validation-for="ProductName"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Price" class="form-label">
+                        Price (₹)
+                    </label>
+                    <input asp-for="Price" class="form-control" />
+                    <span asp-validation-for="Price"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Description" class="form-label">
+                        Description
+                    </label>
+                    <textarea asp-for="Description"
+                              class="form-control"
+                              rows="3"></textarea>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Stock" class="form-label">
+                        Stock Quantity
+                    </label>
+                    <input asp-for="Stock"
+                           type="number"
+                           min="0"
+                           class="form-control" />
+                    <span asp-validation-for="Stock"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="mb-4">
+                    <label asp-for="CategoryId" class="form-label">
+                        Category
+                    </label>
+
+
+                    <select asp-for="CategoryId"
+                            asp-items="ViewBag.Categories"
+                            class="form-select">
+                        <option value="">-- Select Category --</option>
+                    </select>
+
+                    <span asp-validation-for="CategoryId"
+                          class="text-danger"></span>
+                </div>
+
+                <button type="submit" class="btn btn-success">
+                    Update Product
+                </button>
+
+                <a asp-action="Index"
+                   class="btn btn-secondary ms-2">
+                    Cancel
+                </a>
+
+            </form>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

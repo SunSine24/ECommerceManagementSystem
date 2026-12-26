@@ -1,0 +1,100 @@
+﻿@model ECommerceManagementSystem.Models.LoginViewModel
+
+@{
+    ViewData["Title"] = "Login";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+
+            <div class="card shadow border-0">
+                <div class="card-body p-4">
+
+                    <h2 class="text-center mb-2">Welcome Back!</h2>
+                    <p class="text-center text-muted mb-4">
+                        Login to your account
+                    </p>
+
+                    <form asp-action="Login" method="post">
+
+                        @Html.AntiForgeryToken()
+
+                        <div asp-validation-summary="All"
+                             class="text-danger mb-3">
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="EmailOrPhone" class="form-label">
+                                Email or Mobile Number
+                            </label>
+
+                            <input asp-for="EmailOrPhone"
+                                   class="form-control"
+                                   placeholder="Enter email or mobile number" />
+
+                            <span asp-validation-for="EmailOrPhone"
+                                  class="text-danger">
+                            </span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Password"
+                                   class="form-label">
+                            </label>
+
+                            <input asp-for="Password"
+                                   class="form-control"
+                                   placeholder="Enter your password" />
+
+                            <span asp-validation-for="Password"
+                                  class="text-danger">
+                            </span>
+                        </div>
+
+
+
+                        <div class="text-end mb-3">
+                            <a asp-action="ForgotPassword"
+                               class="text-decoration-none">
+                                Forgot Password?
+                            </a>
+                        </div>
+
+
+
+
+                        <div class="form-check mb-3">
+                            <input asp-for="RememberMe"
+                                   class="form-check-input" />
+
+                            <label asp-for="RememberMe"
+                                   class="form-check-label">
+                                Remember Me
+                            </label>
+                        </div>
+
+                        <button type="submit"
+                                class="btn btn-primary w-100">
+                            Login
+                        </button>
+
+                        <p class="text-center mt-3 mb-0">
+                            Don't have an account?
+                            <a asp-action="Register">
+                                Register Here
+                            </a>
+                        </p>
+
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

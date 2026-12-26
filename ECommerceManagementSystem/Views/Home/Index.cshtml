@@ -1,0 +1,278 @@
+﻿
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="dashboard-page">
+
+    <!-- Premium Dashboard Header -->
+    <div class="dashboard-header">
+
+        <div class="header-top">
+            <div class="header-brand">
+                <span class="brand-icon">S</span>
+                <div>
+                    <h3>ShopEase</h3>
+                    <small>ADMIN CONTROL CENTER</small>
+                </div>
+            </div>
+
+            <div class="header-date">
+                <span>📅</span>
+                <span id="liveDateTime"></span>
+            </div>
+        </div>
+
+        <div class="header-main">
+            <div class="header-text">
+                <span class="header-greeting">WELCOME BACK</span>
+
+                <h1>
+                    <span id="liveGreeting">Good Morning</span>, Admin! 👋
+                </h1>
+
+                <p>
+                    Manage your store, track orders and monitor your business
+                    performance from one place.
+                </p>
+
+                <a asp-controller="Admin" asp-action="Orders"
+                   class="header-button">
+                    Explore Orders <span>→</span>
+                </a>
+            </div>
+
+            <div class="header-visual">
+                <div class="visual-circle"></div>
+                <div class="visual-bag">🛍️</div>
+                <div class="visual-small-card">✨ Your Store</div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Statistics -->
+    <div class="section-heading">
+        <div>
+            <h4>Store Overview</h4>
+            <p>Here is your store's current performance.</p>
+        </div>
+    </div>
+
+    <div class="dashboard-stats">
+
+        <div class="stat-card products-card">
+            <div class="stat-top">
+                <div>
+                    <span class="stat-title">Total Products</span>
+                    <h2>@ViewBag.TotalProducts</h2>
+                </div>
+                <div class="stat-icon">📦</div>
+            </div>
+            <a asp-controller="Product" asp-action="Index">
+                View Products <span>→</span>
+            </a>
+        </div>
+
+        <div class="stat-card customers-card">
+            <div class="stat-top">
+                <div>
+                    <span class="stat-title">Total Customers</span>
+                    <h2>@ViewBag.TotalCustomers</h2>
+                </div>
+                <div class="stat-icon">👥</div>
+            </div>
+            <a asp-controller="Admin" asp-action="Customers">
+                View Customers <span>→</span>
+            </a>
+        </div>
+
+        <div class="stat-card categories-card">
+            <div class="stat-top">
+                <div>
+                    <span class="stat-title">Total Categories</span>
+                    <h2>@ViewBag.TotalCategories</h2>
+                </div>
+                <div class="stat-icon">🗂️</div>
+            </div>
+            <a asp-controller="Product" asp-action="Index">
+                View Categories <span>→</span>
+            </a>
+        </div>
+
+        <div class="stat-card orders-card">
+            <div class="stat-top">
+                <div>
+                    <span class="stat-title">Total Orders</span>
+                    <h2>@ViewBag.TotalOrders</h2>
+                </div>
+                <div class="stat-icon">🛒</div>
+            </div>
+            <a asp-controller="Admin" asp-action="Orders">
+                View Orders <span>→</span>
+            </a>
+        </div>
+
+        <div class="stat-card revenue-card">
+            <div class="stat-top">
+                <div>
+                    <span class="stat-title">Total Revenue</span>
+                    <h2>₹@(((decimal)ViewBag.TotalRevenue).ToString("N2"))</h2>
+                </div>
+                <div class="stat-icon">₹</div>
+            </div>
+            <a asp-controller="Admin" asp-action="Orders">
+                View Revenue <span>→</span>
+            </a>
+        </div>
+
+        <div class="stat-card pending-card">
+            <div class="stat-top">
+                <div>
+                    <span class="stat-title">Pending Orders</span>
+                    <h2>@ViewBag.PendingOrders</h2>
+                </div>
+                <div class="stat-icon">⏳</div>
+            </div>
+            <a asp-controller="Admin" asp-action="Orders">
+                Manage Orders <span>→</span>
+            </a>
+        </div>
+
+    </div>
+
+    <!-- Bottom Sections -->
+    <div class="dashboard-bottom">
+
+        <div class="dashboard-panel">
+            <div class="panel-heading">
+                <div>
+                    <h4>Quick Actions</h4>
+                    <p>Shortcuts to manage your store.</p>
+                </div>
+                <span class="panel-heading-icon">⚡</span>
+            </div>
+
+            <a asp-controller="Product" asp-action="Create"
+               class="quick-action">
+                <div class="quick-icon product-action-icon">📦</div>
+                <div>
+                    <strong>Add New Product</strong>
+                    <small>Add a new product to your store.</small>
+                </div>
+                <span class="action-arrow">→</span>
+            </a>
+
+            <a asp-controller="Customer" asp-action="Create"
+               class="quick-action">
+                <div class="quick-icon customer-action-icon">👤</div>
+                <div>
+                    <strong>Add New Customer</strong>
+                    <small>Create a customer record.</small>
+                </div>
+                <span class="action-arrow">→</span>
+            </a>
+
+            <a asp-controller="Admin" asp-action="Orders"
+               class="quick-action">
+                <div class="quick-icon order-action-icon">🛒</div>
+                <div>
+                    <strong>Manage Orders</strong>
+                    <small>Track and manage customer orders.</small>
+                </div>
+                <span class="action-arrow">→</span>
+            </a>
+
+            <a asp-controller="Admin" asp-action="Customers"
+               class="quick-action">
+                <div class="quick-icon manage-action-icon">👥</div>
+                <div>
+                    <strong>Manage Customers</strong>
+                    <small>View all registered customers.</small>
+                </div>
+                <span class="action-arrow">→</span>
+            </a>
+        </div>
+
+        <div class="dashboard-panel store-panel">
+            <div class="store-illustration">🏪</div>
+            <span class="store-tag">YOUR BUSINESS</span>
+            <h4>ShopEase Store</h4>
+            <p>Your store management workspace is ready. Keep track of products, customers and orders from one place.</p>
+
+            <div class="store-feature">
+                <span>✓</span> Product Management
+            </div>
+            <div class="store-feature">
+                <span>✓</span> Customer Management
+            </div>
+            <div class="store-feature">
+                <span>✓</span> Order Management
+            </div>
+
+            <div class="store-status">
+                <span class="status-dot"></span>
+                Admin Dashboard Active
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Live Date, Time and Greeting -->
+<script>
+    function updateDashboardClock() {
+
+        const now = new Date();
+
+        // Live Date and Time
+        const dateTimeElement = document.getElementById("liveDateTime");
+
+        if (dateTimeElement) {
+            const date = now.toLocaleDateString("en-IN", {
+                weekday: "long",
+                day: "2-digit",
+                month: "long",
+                year: "numeric"
+            });
+
+            const time = now.toLocaleTimeString("en-IN", {
+                hour: "2-digit",
+                minute: "2-digit",
+                second: "2-digit",
+                hour12: true
+            });
+
+            dateTimeElement.textContent = date + " | " + time;
+        }
+
+        // Automatic Greeting
+        const greetingElement = document.getElementById("liveGreeting");
+
+        if (greetingElement) {
+            const hour = now.getHours();
+
+            let greeting;
+
+            if (hour >= 5 && hour < 12) {
+                greeting = "Good Morning";
+            }
+            else if (hour >= 12 && hour < 17) {
+                greeting = "Good Afternoon";
+            }
+            else if (hour >= 17 && hour < 21) {
+                greeting = "Good Evening";
+            }
+            else {
+                greeting = "Good Night";
+            }
+
+            greetingElement.textContent = greeting;
+        }
+    }
+
+    // Update immediately and then every second
+    updateDashboardClock();
+    setInterval(updateDashboardClock, 1000);
+</script>

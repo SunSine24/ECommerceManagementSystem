@@ -1,0 +1,153 @@
+﻿@model ECommerceManagementSystem.Models.VerifyRegistrationOtpViewModel
+
+@{
+    ViewData["Title"] = "Verify Registration OTP";
+    var cooldown = (int)(ViewBag.ResendCooldownSeconds ?? 0);
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+
+            <div class="card shadow border-0 rounded-4">
+                <div class="card-body p-4">
+
+                    <h3 class="text-center mb-2">
+                        Verify Your Email
+                    </h3>
+
+                    <p class="text-center text-muted mb-4">
+                        We have sent a 6-digit OTP to your email.
+                        Please enter it below.
+                    </p>
+
+                    @if (TempData["SuccessMessage"] != null)
+                    {
+                        <div class="alert alert-success">
+                            @TempData["SuccessMessage"]
+                        </div>
+                    }
+
+                    @if (TempData["ErrorMessage"] != null)
+                    {
+                        <div class="alert alert-danger">
+                            @TempData["ErrorMessage"]
+                        </div>
+                    }
+
+                    <form asp-action="VerifyRegistrationOtp"
+                          method="post">
+
+                        @Html.AntiForgeryToken()
+
+                        <input type="hidden"
+                               asp-for="VerificationToken" />
+
+                        <div asp-validation-summary="All"
+                             class="text-danger mb-3">
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Otp"
+                                   class="form-label fw-semibold">
+                                Enter 6-Digit OTP
+                            </label>
+
+                            <input asp-for="Otp"
+                                   class="form-control text-center"
+                                   placeholder="Enter OTP"
+                                   maxlength="6"
+                                   autocomplete="one-time-code" />
+
+                            <span asp-validation-for="Otp"
+                                  class="text-danger">
+                            </span>
+                        </div>
+
+                        <button type="submit"
+                                class="btn btn-primary w-100">
+                            Verify OTP
+                        </button>
+
+                    </form>
+
+                    <hr class="my-4" />
+
+                    <form asp-action="ResendRegistrationOtp"
+                          method="post">
+
+                        @Html.AntiForgeryToken()
+
+                        <input type="hidden"
+                               name="token"
+                               value="@Model.VerificationToken" />
+
+                        <button type="submit"
+                                id="resendButton"
+                                class="btn btn-outline-primary w-100"
+                                disabled="@(cooldown > 0)">
+                            Resend OTP
+                        </button>
+
+                    </form>
+
+                    <p class="text-center text-muted mt-3 mb-0"
+                       id="countdown">
+                        @if (cooldown > 0)
+                        {
+                            <span>Resend available in @cooldown seconds</span>
+                        }
+                    </p>
+
+                    <p class="text-center text-muted mt-2 mb-0">
+                        OTP is valid for 5 minutes.
+                    </p>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        let remainingSeconds = @cooldown;
+
+        const resendButton =
+            document.getElementById("resendButton");
+
+        const countdown =
+            document.getElementById("countdown");
+
+        function updateCountdown() {
+
+            if (remainingSeconds > 0) {
+
+                resendButton.disabled = true;
+
+                countdown.textContent =
+                    "Resend available in " +
+                    remainingSeconds +
+                    " seconds";
+
+                remainingSeconds--;
+
+                setTimeout(updateCountdown, 1000);
+
+            }
+            else {
+
+                resendButton.disabled = false;
+
+                countdown.textContent =
+                    "You can resend OTP now.";
+            }
+        }
+
+        updateCountdown();
+    </script>
+}

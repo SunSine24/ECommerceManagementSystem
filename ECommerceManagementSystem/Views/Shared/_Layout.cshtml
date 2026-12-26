@@ -1,0 +1,174 @@
+﻿@using ECommerceManagementSystem.Models
+@using Microsoft.AspNetCore.Identity
+@inject UserManager<ApplicationUser> UserManager
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>@ViewData["Title"] - ECommerce Admin</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/ECommerceManagementSystem.styles.css" asp-append-version="true" />
+</head>
+
+<body>
+
+    <div class="admin-wrapper">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="sidebar-brand">
+                <h3>ShopEase</h3>
+                <span>Admin Panel</span>
+            </div>
+
+            <ul class="sidebar-menu">
+
+                <li>
+                    <a asp-controller="Home" asp-action="Index">
+                        <span>🏠</span> Dashboard
+                    </a>
+                </li>
+
+                <li class="menu-heading">MANAGEMENT</li>
+
+                <li>
+                    <a asp-controller="Product" asp-action="Index">
+                        <span>📦</span> Products
+                    </a>
+                </li>
+
+                <li>
+                    <a asp-controller="Category" asp-action="Index">
+                        <span>📂</span> Categories
+                    </a>
+                </li>
+
+               <li>
+    <a asp-controller="Admin" asp-action="Customers">
+        <span>👥</span> Customers
+    </a>
+</li>
+
+                <li>
+                    <a asp-controller="Admin" asp-action="Orders">
+                        <span>🛒</span> Orders
+                    </a>
+                </li>
+
+                <li>
+    <a asp-controller="Admin" asp-action="Reports">
+        <span>📊</span> Reports
+    </a>
+</li>
+
+                <li>
+                    <a asp-controller="Cart" asp-action="Index">
+                        <span>🛍️</span> Shopping Cart
+                    </a>
+                </li>
+
+            </ul>
+
+            <div class="sidebar-footer">
+                E-Commerce System v1.0
+            </div>
+
+        </aside>
+
+        <!-- Main Content -->
+        <div class="main-content">
+
+            <!-- Top Navbar -->
+            <nav class="top-navbar">
+
+                <h5>Admin Dashboard</h5>
+
+                <div class="admin-profile">
+
+                    @if (User.Identity != null && User.Identity.IsAuthenticated)
+                    {
+                        <span>
+                            👤 Welcome, @((await UserManager.GetUserAsync(User))?.FullName)
+                        </span>
+
+                        <a asp-controller="Account"
+                           asp-action="MyProfile"
+                           class="btn btn-outline-primary btn-sm">
+                            My Profile
+                        </a>
+
+
+
+
+
+
+                        <a asp-controller="Order"
+                           asp-action="MyOrders"
+                           class="btn btn-outline-success btn-sm">
+                            My Orders
+                        </a>
+
+
+
+
+
+                        <form asp-controller="Account"
+                              asp-action="Logout"
+                              method="post">
+
+                            @Html.AntiForgeryToken()
+
+                            <button type="submit" class="btn btn-danger btn-sm">
+                                Logout
+                            </button>
+
+                        </form>
+                    }
+                    else
+                    {
+                        <a asp-controller="Account"
+                           asp-action="Login"
+                           class="btn btn-outline-primary btn-sm">
+                            Login
+                        </a>
+
+                        <a asp-controller="Account"
+                           asp-action="Register"
+                           class="btn btn-primary btn-sm">
+                            Register
+                        </a>
+                    }
+
+                </div>
+
+            </nav>
+
+            <!-- Page Content -->
+            <main class="page-content">
+                @RenderBody()
+            </main>
+
+            <!-- Footer -->
+            <footer class="admin-footer">
+                © 2026 ECommerce Management System
+            </footer>
+
+        </div>
+
+    </div>
+
+    <!-- Scripts -->
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>

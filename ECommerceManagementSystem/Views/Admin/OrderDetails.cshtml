@@ -1,0 +1,405 @@
+﻿
+@model ECommerceManagementSystem.Models.Order
+
+@{
+    ViewData["Title"] = "Order Details";
+}
+
+<div class="container-fluid py-4">
+
+    <!-- Page Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4 no-print">
+        <div>
+            <h2 class="fw-bold">Order Details</h2>
+            <p class="text-muted mb-0">Complete customer order information</p>
+        </div>
+
+        <a asp-controller="Admin"
+           asp-action="Orders"
+           class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left"></i> Back to Orders
+        </a>
+    </div>
+
+    <!-- Admin Actions -->
+    <div class="card shadow-sm border-0 mb-4 no-print">
+        <div class="card-body">
+
+            <h5 class="fw-bold mb-3">Update Order Status</h5>
+
+            @if (TempData["SuccessMessage"] != null)
+            {
+                <div class="alert alert-success">
+                    @TempData["SuccessMessage"]
+                </div>
+            }
+
+            @if (TempData["ErrorMessage"] != null)
+            {
+                <div class="alert alert-danger">
+                    @TempData["ErrorMessage"]
+                </div>
+            }
+
+            <form asp-controller="Admin"
+                  asp-action="UpdateOrderStatus"
+                  method="post">
+
+                @Html.AntiForgeryToken()
+
+                <input type="hidden" name="id" value="@Model.OrderId" />
+
+                <div class="row align-items-end">
+
+                    <div class="col-md-4">
+                        <label class="form-label fw-semibold">
+                            Select Order Status
+                        </label>
+
+                        <select name="status" class="form-select">
+                            @foreach (var status in new[]
+                                                        {
+                                                        "Pending", "Confirmed", "Shipped",
+                                                        "Delivered", "Cancelled"
+                                                        })
+                            {
+                                <option value="@status"
+                                        selected="@(Model.OrderStatus == status)">
+                                    @status
+                                </option>
+                            }
+                        </select>
+                    </div>
+
+                    <div class="col-md-3 mt-3 mt-md-0">
+                        <button type="submit" class="btn btn-primary">
+                            Update Status
+                        </button>
+                    </div>
+
+                </div>
+            </form>
+
+            @if (Model.OrderStatus == "Cancelled")
+            {
+                <hr />
+
+                <form asp-controller="Admin"
+                      asp-action="DeleteOrder"
+                      method="post">
+
+                    @Html.AntiForgeryToken()
+
+                    <input type="hidden"
+                           name="id"
+                           value="@Model.OrderId" />
+
+                    <button type="submit"
+                            class="btn btn-danger"
+                            onclick="return confirm('Are you sure you want to permanently delete this order?');">
+                        <i class="bi bi-trash"></i> Delete Order
+                    </button>
+                </form>
+            }
+
+        </div>
+    </div>
+
+    <!-- Invoice Actions -->
+    <div class="d-flex justify-content-end mb-3 no-print">
+        <button type="button"
+                class="btn btn-success"
+                onclick="window.print()">
+            <i class="bi bi-printer"></i> Print Invoice
+        </button>
+    </div>
+
+    <!-- Printable Invoice -->
+    <div class="invoice-container">
+
+        <!-- Invoice Header -->
+        <div class="invoice-header d-flex justify-content-between align-items-center flex-wrap mb-4">
+
+            <div>
+                <h1 class="brand-name">ShopEase</h1>
+                <p class="text-muted mb-0">Your Online Shopping Store</p>
+                <p class="text-muted mb-0">Customer Order Invoice</p>
+            </div>
+
+            <div class="text-end">
+                <h2 class="invoice-title">INVOICE</h2>
+                <h5 class="fw-bold">#INV-@Model.OrderId.ToString("D5")</h5>
+                <span class="text-muted">
+                    Order ID: #@Model.OrderId
+                </span>
+            </div>
+
+        </div>
+
+        <hr />
+
+        <!-- Invoice Details -->
+        <div class="row g-4 mb-4">
+
+            <div class="col-md-6">
+                <h6 class="section-title">BILL TO</h6>
+
+                <h5 class="fw-bold">
+                    @(Model.User?.FullName ?? "N/A")
+                </h5>
+
+                <p class="mb-1">
+                    Customer Code: @(Model.User?.CustomerCode ?? "N/A")
+                </p>
+
+                <p class="mb-1">
+                    Email: @(Model.User?.Email ?? "N/A")
+                </p>
+
+                <p class="mb-1">
+                    Phone: @(Model.User?.PhoneNumber ?? "N/A")
+                </p>
+
+                <p class="mb-1">
+                    Address: @Model.ShippingAddress
+                </p>
+            </div>
+
+            <div class="col-md-6 text-md-end">
+                <h6 class="section-title">INVOICE DETAILS</h6>
+
+                <p class="mb-2">
+                    <strong>Invoice Number:</strong>
+                    INV-@Model.OrderId.ToString("D5")
+                </p>
+
+                <p class="mb-2">
+                    <strong>Order Date:</strong>
+                    @Model.OrderDate.ToString("dd MMM yyyy")
+                </p>
+
+                <p class="mb-2">
+                    <strong>Payment Method:</strong>
+                    @Model.PaymentMethod
+                </p>
+
+                <p class="mb-2">
+                    <strong>Payment Status:</strong>
+                    @Model.PaymentStatus
+                </p>
+
+                <p class="mb-2">
+                    <strong>Order Status:</strong>
+                    @Model.OrderStatus
+                </p>
+            </div>
+
+        </div>
+
+        <!-- Products Table -->
+        <h5 class="fw-bold mb-3">Order Summary</h5>
+
+        <div class="table-responsive">
+            <table class="table invoice-table align-middle">
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th class="text-center">Quantity</th>
+                        <th class="text-end">Unit Price</th>
+                        <th class="text-end">Subtotal</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var item in Model.OrderItems)
+                    {
+                        <tr>
+                            <td>
+                                @(item.Product?.ProductName ?? "N/A")
+                            </td>
+
+                            <td class="text-center">
+                                @item.Quantity
+                            </td>
+
+                            <td class="text-end">
+                                ₹@item.Price.ToString("N2")
+                            </td>
+
+                            <td class="text-end">
+                                ₹@((item.Quantity * item.Price).ToString("N2"))
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Total -->
+        <div class="row justify-content-end mt-4">
+            <div class="col-md-5 col-lg-4">
+
+                <div class="total-box">
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Subtotal</span>
+                        <strong>₹@Model.TotalAmount.ToString("N2")</strong>
+                    </div>
+
+                    <hr />
+
+                    <div class="d-flex justify-content-between">
+                        <h5 class="fw-bold">Grand Total</h5>
+
+                        <h5 class="fw-bold text-success">
+                            ₹@Model.TotalAmount.ToString("N2")
+                        </h5>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="invoice-footer text-center mt-5">
+            <hr />
+
+            <h5 class="fw-bold">Thank You for Shopping with ShopEase!</h5>
+
+            <p class="text-muted mb-1">
+                We appreciate your business.
+            </p>
+
+            <small class="text-muted">
+                This is a computer-generated invoice.
+            </small>
+        </div>
+
+    </div>
+
+</div>
+
+<style>
+
+    .invoice-container {
+        background: #fff;
+        padding: 35px;
+        border-radius: 14px;
+        box-shadow: 0 3px 18px rgba(0,0,0,0.06);
+    }
+
+    .brand-name {
+        font-size: 34px;
+        font-weight: 800;
+        color: #2563eb;
+        letter-spacing: -1px;
+    }
+
+    .invoice-title {
+        font-weight: 800;
+        letter-spacing: 2px;
+    }
+
+    .section-title {
+        color: #64748b;
+        font-weight: 700;
+        letter-spacing: 1px;
+        margin-bottom: 15px;
+    }
+
+    .invoice-table thead th {
+        background: #f1f5f9;
+        padding: 14px;
+        font-size: 14px;
+    }
+
+    .invoice-table tbody td {
+        padding: 14px;
+    }
+
+    .total-box {
+        background: #f8fafc;
+        padding: 20px;
+        border-radius: 10px;
+        border: 1px solid #e2e8f0;
+    }
+
+    .invoice-footer {
+        padding-top: 10px;
+    }
+
+    @@media (max-width: 768px) {
+        .invoice-container {
+            padding: 18px;
+        }
+
+        .invoice-header {
+            gap: 20px;
+        }
+    }
+
+    @@media print {
+
+        @@page {
+            size: A4;
+            margin: 12mm;
+        }
+
+        body {
+            background: white !important;
+            font-size: 12px;
+        }
+
+        .no-print,
+        .sidebar,
+        .top-navbar,
+        .admin-footer,
+        footer,
+        nav {
+            display: none !important;
+        }
+
+        .main-content {
+            margin: 0 !important;
+            padding: 0 !important;
+            width: 100% !important;
+        }
+
+        .container-fluid {
+            margin: 0 !important;
+            padding: 0 !important;
+            width: 100% !important;
+        }
+
+        .invoice-container {
+            padding: 10px !important;
+            box-shadow: none !important;
+            border: none !important;
+        }
+
+        .card {
+            display: none !important;
+        }
+
+        .invoice-table {
+            width: 100% !important;
+        }
+
+            .invoice-table thead {
+                display: table-header-group;
+            }
+
+            .invoice-table tr {
+                break-inside: avoid;
+            }
+
+        .invoice-footer {
+            break-inside: avoid;
+        }
+
+        * {
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+        }
+    }
+
+</style>

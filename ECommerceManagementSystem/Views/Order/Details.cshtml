@@ -1,0 +1,148 @@
+﻿
+@model ECommerceManagementSystem.Models.Order
+
+@{
+    ViewData["Title"] = "Order Details";
+}
+
+<div class="container mt-4">
+
+    <h2 class="fw-bold mb-4">Order Details</h2>
+
+
+
+
+    @{
+        var statuses = new[] { "Pending", "Confirmed", "Shipped", "Delivered" };
+
+        var currentStatus = Array.IndexOf(statuses, Model.OrderStatus);
+
+        if (currentStatus < 0)
+        {
+            currentStatus = 0;
+        }
+    }
+
+    <div class="card shadow-sm border-0 mb-4">
+        <div class="card-body">
+
+            <h5 class="fw-bold mb-4">Order Tracking</h5>
+
+            <div class="row text-center">
+
+                @for (int i = 0; i < statuses.Length; i++)
+                {
+                    var completed = i <= currentStatus;
+
+                    <div class="col-3">
+
+                        <div class="rounded-circle mx-auto mb-2 d-flex align-items-center justify-content-center"
+                             style="width:40px; height:40px;
+                             background:@(completed ? "#198754" : "#dee2e6");
+                             color:white;">
+
+                            @(completed ? "✓" : (i + 1).ToString())
+
+                        </div>
+
+                        <small class="fw-bold">
+                            @statuses[i]
+                        </small>
+
+                    </div>
+                }
+
+            </div>
+
+        </div>
+    </div>
+
+
+
+
+
+    <div class="card shadow-sm border-0 mb-4">
+        <div class="card-body">
+
+            <h5>Order Information</h5>
+            <hr />
+
+            <p><strong>Order ID:</strong> #@Model.OrderId</p>
+
+            <p>
+                <strong>Order Date:</strong>
+                @Model.OrderDate.ToString("dd MMM yyyy")
+            </p>
+
+            <p>
+                <strong>Shipping Address:</strong>
+                @Model.ShippingAddress
+            </p>
+
+            <p>
+                <strong>Payment Method:</strong>
+                @Model.PaymentMethod
+            </p>
+
+            <p>
+                <strong>Payment Status:</strong>
+                @Model.PaymentStatus
+            </p>
+
+            <p>
+                <strong>Order Status:</strong>
+                @Model.OrderStatus
+            </p>
+
+        </div>
+    </div>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-body">
+
+            <h5>Ordered Products</h5>
+            <hr />
+
+            <div class="table-responsive">
+                <table class="table table-hover">
+
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Product</th>
+                            <th>Price</th>
+                            <th>Quantity</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @foreach (var item in Model.OrderItems)
+                        {
+                            <tr>
+                                <td>@item.ProductName</td>
+                                <td>₹@item.Price.ToString("N2")</td>
+                                <td>@item.Quantity</td>
+                                <td>₹@item.TotalPrice.ToString("N2")</td>
+                            </tr>
+                        }
+                    </tbody>
+
+                </table>
+            </div>
+
+            <div class="text-end">
+                <h4 class="text-success">
+                    Grand Total: ₹@Model.TotalAmount.ToString("N2")
+                </h4>
+            </div>
+
+        </div>
+    </div>
+
+    <a asp-controller="Order"
+       asp-action="MyOrders"
+       class="btn btn-secondary mt-3">
+        Back to My Orders
+    </a>
+
+</div>

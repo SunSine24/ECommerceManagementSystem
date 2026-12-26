@@ -1,0 +1,77 @@
+﻿@model ECommerceManagementSystem.Models.CheckoutViewModel
+
+@{
+    ViewData["Title"] = "Checkout";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4">Checkout</h2>
+
+    <div class="card shadow-sm p-4">
+        <form asp-controller="Order" asp-action="Checkout" method="post">
+
+            @Html.AntiForgeryToken()
+
+            <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+            <div class="mb-3">
+                <label asp-for="ShippingAddress" class="form-label">
+                    Delivery Address
+                </label>
+
+                <textarea asp-for="ShippingAddress"
+                          class="form-control"
+                          rows="4"
+                          placeholder="Enter your complete delivery address"></textarea>
+
+                <span asp-validation-for="ShippingAddress"
+                      class="text-danger"></span>
+            </div>
+
+
+
+
+
+            <div class="mb-3">
+                <label asp-for="PaymentMethod" class="form-label">
+                    Payment Method
+                </label>
+
+                <select asp-for="PaymentMethod" class="form-select">
+                    <option value="Cash on Delivery">
+                        Cash on Delivery (Available)
+                    </option>
+
+                    <option value="UPI" disabled>
+                        UPI (Coming Soon)
+                    </option>
+
+                    <option value="Credit/Debit Card" disabled>
+                        Credit/Debit Card (Coming Soon)
+                    </option>
+
+                    <option value="Net Banking" disabled>
+                        Net Banking (Coming Soon)
+                    </option>
+                </select>
+
+                <span asp-validation-for="PaymentMethod"
+                      class="text-danger"></span>
+            </div>
+
+
+
+
+            <button type="submit" class="btn btn-primary">
+                Place Order
+            </button>
+
+            <a asp-controller="Cart"
+               asp-action="Index"
+               class="btn btn-secondary">
+                Back to Cart
+            </a>
+
+        </form>
+    </div>
+</div>

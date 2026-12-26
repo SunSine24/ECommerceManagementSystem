@@ -1,0 +1,73 @@
+﻿@model ECommerceManagementSystem.Models.Category
+
+@{
+    ViewData["Title"] = "Delete Category";
+}
+
+<div class="container mt-4">
+
+    <div class="card shadow-sm border-0">
+
+        <div class="card-header bg-danger text-white">
+            <h4 class="mb-0">Delete Category</h4>
+        </div>
+
+        <div class="card-body p-4">
+
+            <div class="alert alert-warning">
+                <strong>Warning!</strong>
+                Are you sure you want to delete this category?
+            </div>
+
+            <table class="table table-bordered">
+
+                <tr>
+                    <th>Category ID</th>
+                    <td>@Model.CategoryId</td>
+                </tr>
+
+                <tr>
+                    <th>Category Name</th>
+                    <td>@Model.CategoryName</td>
+                </tr>
+
+                <tr>
+                    <th>Description</th>
+                    <td>@Model.Description</td>
+                </tr>
+
+                <tr>
+                    <th>Status</th>
+                    <td>
+                        @(Model.IsActive ? "Active" : "Inactive")
+                    </td>
+                </tr>
+
+                <tr>
+                    <th>Total Products</th>
+                    <td>@(Model.Products?.Count ?? 0)</td>
+                </tr>
+
+            </table>
+
+            <form asp-controller="Category"
+                  asp-action="DeleteConfirmed"
+                  asp-route-id="@Model.CategoryId"
+                  method="post">
+
+                @Html.AntiForgeryToken()
+
+                <button type="submit" class="btn btn-danger">
+                    Yes, Delete
+                </button>
+
+                <a asp-action="Index"
+                   class="btn btn-secondary ms-2">
+                    Cancel
+                </a>
+
+            </form>
+
+        </div>
+    </div>
+</div>

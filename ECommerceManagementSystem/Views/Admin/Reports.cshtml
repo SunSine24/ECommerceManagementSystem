@@ -1,0 +1,131 @@
+﻿
+@{
+    ViewData["Title"] = "Reports";
+}
+
+<div class="container-fluid mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold">Business Reports 📊</h2>
+            <p class="text-muted mb-0">
+                Monitor your store performance and order statistics.
+            </p>
+        </div>
+
+        <button class="btn btn-outline-primary" onclick="window.print()">
+            🖨️ Print Report
+        </button>
+    </div>
+
+    <!-- Summary Cards -->
+    <div class="row g-4">
+
+        <div class="col-md-4 col-lg-3">
+            <div class="card shadow-sm border-0 p-3 h-100">
+                <span class="text-muted">Total Orders</span>
+                <h2 class="fw-bold text-primary mt-2">@ViewBag.TotalOrders</h2>
+                <small>All orders received</small>
+            </div>
+        </div>
+
+        <div class="col-md-4 col-lg-3">
+            <div class="card shadow-sm border-0 p-3 h-100">
+                <span class="text-muted">Pending Orders</span>
+                <h2 class="fw-bold text-warning mt-2">@ViewBag.PendingOrders</h2>
+                <small>Awaiting processing</small>
+            </div>
+        </div>
+
+        <div class="col-md-4 col-lg-3">
+            <div class="card shadow-sm border-0 p-3 h-100">
+                <span class="text-muted">Confirmed Orders</span>
+                <h2 class="fw-bold text-info mt-2">@ViewBag.ConfirmedOrders</h2>
+                <small>Orders confirmed</small>
+            </div>
+        </div>
+
+        <div class="col-md-4 col-lg-3">
+            <div class="card shadow-sm border-0 p-3 h-100">
+                <span class="text-muted">Shipped Orders</span>
+                <h2 class="fw-bold text-primary mt-2">@ViewBag.ShippedOrders</h2>
+                <small>Orders dispatched</small>
+            </div>
+        </div>
+
+        <div class="col-md-4 col-lg-3">
+            <div class="card shadow-sm border-0 p-3 h-100">
+                <span class="text-muted">Delivered Orders</span>
+                <h2 class="fw-bold text-success mt-2">@ViewBag.DeliveredOrders</h2>
+                <small>Successfully delivered</small>
+            </div>
+        </div>
+
+        <div class="col-md-4 col-lg-3">
+            <div class="card shadow-sm border-0 p-3 h-100">
+                <span class="text-muted">Cancelled Orders</span>
+                <h2 class="fw-bold text-danger mt-2">@ViewBag.CancelledOrders</h2>
+                <small>Cancelled orders</small>
+            </div>
+        </div>
+
+        <div class="col-md-8 col-lg-6">
+            <div class="card shadow-sm border-0 p-3 h-100">
+                <span class="text-muted">Total Revenue</span>
+                <h2 class="fw-bold text-success mt-2">
+                    ₹@(((decimal)ViewBag.TotalRevenue).ToString("N2"))
+                </h2>
+                <small>Revenue from delivered orders</small>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Report Information -->
+    <div class="card shadow-sm border-0 mt-4 p-4">
+        <h5 class="fw-bold mb-3">Report Information</h5>
+
+        <p class="text-muted mb-2">
+            This report displays the current order statistics of your ShopEase store.
+        </p>
+
+        <div class="d-flex justify-content-between flex-wrap">
+            <span class="text-muted">Report Generated:</span>
+            <strong>@DateTime.Now.ToString("dd MMMM yyyy, hh:mm tt")</strong>
+        </div>
+
+        <hr />
+
+        <div class="d-flex justify-content-between flex-wrap">
+            <span class="text-muted">Revenue Calculation:</span>
+            <strong>Delivered Orders Only</strong>
+        </div>
+    </div>
+
+</div>
+
+<style>
+    .card {
+        border-radius: 14px;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 22px rgba(0,0,0,0.09) !important;
+        }
+
+    @@media print {
+        .sidebar,
+        .top-navbar,
+        .admin-footer,
+        button {
+            display: none !important;
+        }
+
+        .main-content {
+            margin: 0 !important;
+            width: 100% !important;
+        }
+    }
+</style>
